@@ -46,11 +46,11 @@ h("#as",A.map(a=>`<figure><img src="img/${a.img}.jpg" alt="${a.name}"><figcaptio
 const m=['show','formace','skok','mistri','duet','akro'].map(x=>`<img src="img/${x}.jpg" alt="">`).join('');h("#mq",m+m);
 // vlastní pozadí: pomalu se vlnící trojúhelníky (náhrada za video z Wixu)
 const cv=$(".bgv"),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S=150,rnd=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5;return v-Math.floor(v)};
+const S=95,rnd=(i,j,k)=>{const v=Math.sin(i*127.1+j*311.7+k*74.7)*43758.5;return v-Math.floor(v)};
 function draw(ms){const t=ms/1000,W=cv.width=innerWidth,H=cv.height=innerHeight;
 const pt=(i,j)=>[i*S+(rnd(i,j,1)-.5)*S*.9+Math.sin(t*.25+rnd(i,j,2)*6.3)*22,j*S+(rnd(i,j,3)-.5)*S*.9+Math.cos(t*.2+rnd(i,j,4)*6.3)*22];
 const tri=(a,b,c,k)=>{const l=Math.max(0,Math.sin(t*.35+k*6.3));cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);cx.lineTo(...c);cx.closePath();
-cx.fillStyle=k>.93?`rgba(216,15,24,${.12+l*.3})`:`rgba(255,255,255,${.015+l*l*l*.16})`;cx.fill();cx.strokeStyle='rgba(255,255,255,.06)';cx.stroke()};
+cx.fillStyle=k>.975?`rgba(216,15,24,${.04+l*.08})`:`rgba(255,255,255,${l*l*l*.035})`;cx.fill();cx.strokeStyle='rgba(255,255,255,.035)';cx.stroke()};
 for(let i=-1;i<=W/S+1;i++)for(let j=-1;j<=H/S+1;j++){const a=pt(i,j),b=pt(i+1,j),c=pt(i,j+1),d=pt(i+1,j+1);tri(a,b,c,rnd(i,j,5));tri(b,d,c,rnd(i,j,6))}
 if(!still)requestAnimationFrame(draw)}
 requestAnimationFrame(draw);</script></body></html>
