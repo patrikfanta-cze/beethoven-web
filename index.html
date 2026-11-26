@@ -41,7 +41,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 
 h("#treneri",T.map((t,i)=>`<button class="p${i?'':' on'}" aria-expanded="${!i}"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><b>${t.nick}</b><span class="i"><em>${t.name}</em><span>${t.role}. „${t.motto}“</span><span class="chips">${(t.teams.length?t.teams:t.more).map(x=>`<i>${x}</i>`).join('')}</span></span></button>`).join(''));
 const P=[...document.querySelectorAll('.p')],on=p=>P.forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-expanded',x===p)});
-P.forEach(p=>{p.onclick=p.onfocus=()=>on(p);if(matchMedia('(hover:hover)').matches)p.onmouseenter=()=>on(p)});
+P.forEach(p=>{p.onfocus=()=>on(p);p.onclick=()=>location.href='trener.html?t='+P.indexOf(p);if(matchMedia('(hover:hover)').matches)p.onmouseenter=()=>on(p)});
 h("#as",A.map(a=>`<figure><img src="img/${a.img}.jpg" alt="${a.name}"><figcaption>${a.name}<small>${a.what}</small></figcaption></figure>`).join(''));
 const m=['show','formace','skok','mistri','duet','akro'].map(x=>`<img src="img/${x}.jpg" alt="">`).join('');h("#mq",m+m);
 // vlastní pozadí: pomalu se vlnící trojúhelníky (náhrada za video z Wixu)
