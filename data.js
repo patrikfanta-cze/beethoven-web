@@ -25,7 +25,7 @@ window.kontakt = () => `
  <li><a href="mailto:beethovendcchomutov@seznam.cz">beethovendcchomutov@seznam.cz</a><span>nábor a dotazy</span></li>
  <li><a href="https://www.instagram.com/beethovendcchomutov/">@beethovendcchomutov</a><span>Instagram klubu</span></li></ul></div>
  <div class="pod"><img src="img/podpora.png" alt="Finanční podpora: Město Chomutov, Národní sportovní agentura, Czech Dance Organization, IDO"></div>
- <footer><span>Taneční klub Beethoven D.C., IČO 70892709. Fotografie: archiv klubu.</span><span>Návrh webu: <a href="https://patrikfanta.cz/">Patrik Fanta</a></span></footer>`;
+ <footer><span>Taneční klub Beethoven D.C., IČO 70892709. Fotografie: archiv klubu.</span><span><a href="udaje.html#osobni-udaje">Ochrana osobních údajů</a> · Web vytvořil <a href="https://patrikfanta.cz/">Patrik Fanta</a></span></footer>`;
 
 // Rozvrh od 2. 9. 2026 (mění se po půl roce). d: 0 po … 5 so; k: s soutěžní, n nesoutěžní, i individuální
 window.R = [
