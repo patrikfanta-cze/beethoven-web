@@ -22,7 +22,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two a img{position:absolute;inset:0}.two p a{display:inline;text-decoration:underline;text-underline-offset:4px}.two div{position:relative;min-height:340px;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
 .two img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.two div:hover img{transform:scale(1.03)}
 .two p{position:relative;background:#000d;padding:14px 18px;line-height:1.5}.two strong{display:block;font-size:1.4rem;font-stretch:125%}
-.mq{overflow:hidden;margin-top:80px}.mq div{display:flex;width:max-content;animation:m 40s linear infinite}.mq:hover div{animation-play-state:paused}.mq img{height:230px;width:auto;margin-right:6px}
+.mq{overflow-x:auto;margin-top:80px;cursor:grab;scrollbar-width:none}.mq::-webkit-scrollbar{display:none}.mq.drag{cursor:grabbing}.mq div{display:flex;width:max-content}.mq img{-webkit-user-drag:none;user-select:none}.mq img{height:230px;width:auto;margin-right:6px}
 @keyframes m{to{transform:translateX(-50%)}}
 @media(max-width:760px){.acc{flex-direction:column;height:auto}.p{flex:none;height:72px;transition:height .45s}.p.on{flex:none;height:500px}.p b,.p.on b{writing-mode:horizontal-tb;transform:none;left:16px;top:18px;bottom:auto;font-size:1.5rem}.two{grid-template-columns:1fr}.as{grid-template-columns:repeat(2,1fr)}}
 
@@ -52,7 +52,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
 <header class="w top"><a href="index.html"><img src="img/logo.jpg" alt="Beethoven Dance Center, úvod"></a><nav>
-<div class="dd"><button aria-expanded="false">Info servis</button><div class="menu"><a href="udaje.html#povinne">Povinné údaje</a><a href="udaje.html#kontakty">Kontakty</a><a href="udaje.html#legislativa">Legislativa a řády</a><a href="udaje.html#osobni-udaje">Ochrana osobních údajů a focení</a><a href="udaje.html#dotace">Dotace</a></div></div>
+<div class="dd"><button aria-expanded="false">Info servis</button><div class="menu"><a href="udaje.html#povinne">Povinné údaje</a><a href="udaje.html#kontakty">Kontakty</a><a href="udaje.html#legislativa">Legislativa a řády</a><a href="udaje.html#osobni-udaje">Ochrana osobních údajů a focení</a></div></div>
 <a href="index.html#treneri">Trenéři</a><a href="rozvrh.html">Rozvrh tréninků</a>
 <div class="dd"><button aria-expanded="false">Týmy</button><div class="menu"><a href="tymy.html#soutezni">Soutěžní týmy</a><a href="tymy.html#nesoutezni">Nesoutěžní týmy</a></div></div>
 <div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="souteze.html#dancefever">Dance Fever 2027</a><a href="souteze.html#kalendar">Kalendář soutěží 2027</a><a href="souteze.html#soustredeni">Letní soustředění</a><a href="souteze.html#liga">Liga a formace</a></div></div>
@@ -67,7 +67,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 <div><a href="tymy.html#nesoutezni"><img src="img/deti-skok.jpg" alt="Děti ve výskoku"></a><p><strong>Nesoutěžní týmy</strong>Příprava a Dance Mix. <a href="tymy.html#nesoutezni">Přehled týmů</a></p></div>
 <div><a href="souteze.html#dancefever"><img src="img/mistri.jpg" alt="Mistři na stupních vítězů"></a><p><strong>Organizujeme soutěže</strong>Dance Fever 2027, mistrovství Evropy v disco dance, 17.–20. 6. v Chomutově. <a href="souteze.html#dancefever">Více</a></p></div>
 <div><a href="rozvrh.html"><img src="img/show.jpg" alt="Taneční show"></a><p><strong>Rozvrh tréninků</strong>Kdy a kde trénujeme. <a href="rozvrh.html">Rozvrh</a></p></div></div></section></main>
-<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+<div class="mq"><div id="mq"></div></div>
 <section class="w" id="kontakt"></section>
 <script src="data.js"></script>
 <script>h("#kontakt",kontakt());
@@ -79,6 +79,17 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
+
+const mq=document.querySelector('.mq'),still2=matchMedia('(prefers-reduced-motion:reduce)').matches;let pos=0,dg=0,x0=0,s0=0,mv2=0,hov=0;
+mq.setAttribute('aria-label','Fotky z tréninků a soutěží, posouvej myší nebo prstem');
+mq.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dg=1;mv2=0;x0=e.clientX;s0=mq.scrollLeft;mq.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dg)return;mv2=1;mq.scrollLeft=s0-(e.clientX-x0)});
+addEventListener('pointerup',()=>{dg=0;mq.classList.remove('drag')});
+mq.addEventListener('dragstart',e=>e.preventDefault());
+mq.addEventListener('mouseenter',()=>hov=1);mq.addEventListener('mouseleave',()=>hov=0);
+const half=()=>mq.scrollWidth/2;
+const tick=()=>{if(!still2&&!dg&&!hov)mq.scrollLeft+=.5;if(mq.scrollLeft>=half())mq.scrollLeft-=half();else if(mq.scrollLeft<=0&&dg)mq.scrollLeft+=half();requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
 
 
 h("#treneri",T.map((t,i)=>`<button class="p${i?'':' on'}" aria-expanded="${!i}"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><b>${t.nick}</b><span class="i"><em>${t.name}</em><span>${t.role}. „${t.motto}“</span><span class="chips">${(t.teams.length?t.teams:t.more).map(x=>`<i>${x}</i>`).join('')}</span></span></button>`).join(''));
