@@ -96,6 +96,10 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .ctr .tab td,.ctr .tab th{text-align:center}
 .rz-grid .sl li{grid-template-columns:124px 270px;justify-content:center;text-align:left}
 .hd>div{text-align:center}.hd>div p{margin-inline:auto}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.tile{min-height:48px;padding:0 24px;border-radius:12px;background:#ffffff1a;font-weight:800;font-stretch:110%;font-size:1.05rem;transition:background .2s}.tile:hover{background:#ffffff33}.tile.on{background:var(--red)}
+.tdetail{background:#ffffff12;border-radius:16px;padding:22px 26px;max-width:560px;margin:0 auto}
+.tdetail h3{font-size:1.5rem;font-stretch:125%;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid var(--red)}.tdetail .ph{margin-top:14px;opacity:.75}
 @media(max-width:560px){.rz-grid .sl li{grid-template-columns:112px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
 @media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 </style></head><body>
@@ -108,9 +112,9 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 <a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
 <canvas class="bgv" aria-hidden="true"></canvas>
 <main class="w pg ctr"><h1>Týmy</h1>
-<p class="lead">Soutěžní týmy trénují pro soutěže a ligu, nesoutěžní pro radost. Rozbal si tým a uvidíš, kdo ho vede a kdy trénuje.</p>
+<p class="lead">Soutěžní týmy trénují pro soutěže a ligu, nesoutěžní pro radost. Vyber si tým a uvidíš, kdo ho vede a kdy trénuje.</p>
 <details class="rl rlx" id="soutezni" open><summary>Soutěžní týmy</summary><div class="rb" id="ts"></div></details>
-<details class="rl rlx" id="nesoutezni"><summary>Nesoutěžní týmy</summary><div class="rb" id="tn"></div></details></main>
+<details class="rl rlx" id="nesoutezni" open><summary>Nesoutěžní týmy</summary><div class="rb" id="tn"></div></details></main>
 <section class="w" id="kontakt"></section>
 <script src="data.js"></script>
 <script>h("#kontakt",kontakt());
@@ -122,9 +126,17 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
-const tm=k=>'<div class="tgrid">'+TM.filter(x=>x.k===k).map(x=>`<details class="rl" id="${x.id}"><summary>${x.n}</summary><div class="rb"><dl class="dl"><dt>Věk</dt><dd>${x.vek}</dd>${x.tr?`<dt>Trenér</dt><dd>${x.tr}</dd>`:''}${x.u?`<dt>${x.k==='s'?'Úspěchy 2026':'Poznámka'}</dt><dd>${x.u}</dd>`:''}<dt>Tréninky</dt><dd>${casy(x.n).join('<br>')}</dd></dl><p><em>Popis týmu doplní klub.</em></p></div></details>`).join('')+'</div>';
-h("#ts",'<p>Přihlášky po celý rok. Soutěžní týmy trénují od září do prosince 2× týdně, od ledna do června 3–4× týdně včetně víkendů.</p>'+tm('s'));
-h("#tn",'<p>Start nesoutěžních týmů je v 2. týdnu v září podle rozvrhu. Nováčci absolvují 2–3 zkušební tréninky bez registrace a teprve potom se rozhodnou, zda se chtějí stát členy klubu. Na zkušební trénink se stačí nahlásit telefonicky: <a href="tel:+420777339118">777 339 118</a>.</p>'+tm('n')+'<p style="margin-top:16px"><b>Jak se připravit na 1. trénink?</b> Děvčata: legíny, dres nebo tričko. Kluci: kraťasy, tričko. Taneční obuv: co máte doma (piškoty, cvičky, tenisky), ideální obuv vám ukážeme na tréninku, nic dopředu nekupujte. S sebou umělá láhev s čistou vodou.</p><p>Členské příspěvky, platby a potvrzení řeší elektronická klubová platforma EOS: registrace přihlášek, GDPR, zdravotní způsobilost, docházky, omluvenky.</p>');
+const det=x=>`<h3>${x.n}</h3><dl class="dl"><dt>Věk</dt><dd>${x.vek}</dd>${x.tr?`<dt>Trenér</dt><dd>${x.tr}</dd>`:''}${x.u?`<dt>${x.k==='s'?'Úspěchy 2026':'Poznámka'}</dt><dd>${x.u}</dd>`:''}<dt>Tréninky</dt><dd>${casy(x.n).join('<br>')}</dd></dl><p class="ph"><em>Popis týmu doplní klub.</em></p>`;
+const tl=k=>`<div class="tiles">${TM.filter(x=>x.k===k).map(x=>`<button class="tile" data-id="${x.id}">${x.n}</button>`).join('')}</div><div class="tdetail" aria-live="polite"></div>`;
+const sel=(id,go)=>{const x=TM.find(t=>t.id===id);if(!x)return;const box=document.getElementById(x.k==='s'?'soutezni':'nesoutezni');box.open=true;
+box.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.id===id));const d=box.querySelector('.tdetail');d.innerHTML=det(x);
+if(go)setTimeout(()=>d.scrollIntoView({block:'center'}),60)};
+h("#ts",'<p>Přihlášky po celý rok. Soutěžní týmy trénují od září do prosince 2× týdně, od ledna do června 3–4× týdně včetně víkendů.</p>'+tl('s'));
+h("#tn",'<p>Start nesoutěžních týmů je v 2. týdnu v září podle rozvrhu. Nováčci absolvují 2–3 zkušební tréninky bez registrace a teprve potom se rozhodnou, zda se chtějí stát členy klubu. Na zkušební trénink se stačí nahlásit telefonicky: <a href="tel:+420777339118">777 339 118</a>.</p>'+tl('n')+'<p style="margin-top:18px"><b>Jak se připravit na 1. trénink?</b> Děvčata: legíny, dres nebo tričko. Kluci: kraťasy, tričko. Taneční obuv: co máte doma (piškoty, cvičky, tenisky), ideální obuv vám ukážeme na tréninku, nic dopředu nekupujte. S sebou umělá láhev s čistou vodou.</p><p>Členské příspěvky, platby a potvrzení řeší elektronická klubová platforma EOS: registrace přihlášek, GDPR, zdravotní způsobilost, docházky, omluvenky.</p>');
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>sel(b.dataset.id));
+sel(TM.find(x=>x.k==='s').id);sel(TM.find(x=>x.k==='n').id);
+const go=()=>{const id=decodeURIComponent(location.hash.slice(1));if(TM.some(t=>t.id===id))sel(id,true)};
+addEventListener('hashchange',go);addEventListener('load',go);
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cv.style.background='linear-gradient(160deg,#000,#26040a 40%,#000 65%,#1c0307)';
