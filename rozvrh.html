@@ -61,6 +61,15 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .p,.two div,.hd>img,.ig img,.as img,.mq img,.pod img,.btn a{border-radius:16px}.chips i,.sl i{border-radius:8px}
 .btn a{border-radius:12px}
 @media(max-width:760px){.den{padding:16px}.rl>.rb{padding:16px}.rl .rl{padding:0 14px}.pg>.dl,.pg>.tt,.pg>.tw{padding:14px 16px}}
+.rz{text-align:center}.rz h1{margin-inline:auto}.rz>.lead{margin-inline:auto}
+.rz .box{max-width:760px;margin:0 auto 26px;text-align:center}
+.rz-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:14px;max-width:1100px;margin:0 auto;text-align:left}
+.rz-grid .den{display:block;padding:22px 26px;margin:0}.rz-grid .den h2{text-align:center;font-size:1.45rem;margin-bottom:12px;padding-bottom:12px;border-bottom:2px solid var(--red)}
+.rz-grid .den:last-child:nth-child(odd){grid-column:1/-1}
+.rz-grid .sl{gap:0}.rz-grid .sl li{grid-template-columns:124px 1fr;font-size:1.05rem;padding:10px 0;border-top:1px solid #ffffff1a;align-items:center}.rz-grid .sl li:first-child{border-top:0}
+.rz-grid .sl b{font-size:1.05rem}.rz-grid .sl i{font-size:.95rem;padding:3px 11px}
+.rz>.box:last-of-type,.rz>.note{max-width:760px;margin-inline:auto}.rz>.note{margin-top:20px}
+@media(max-width:560px){.rz-grid .sl li{grid-template-columns:118px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
 @media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
@@ -71,10 +80,10 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 <div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="dancefever.html">Dance Fever</a><a href="kalendar.html">Kalendář soutěží</a><a href="soustredeni.html">Letní soustředění</a><a href="liga.html">Liga a formace</a></div></div>
 <a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
 <canvas class="bgv" aria-hidden="true"></canvas>
-<main class="w pg"><h1>Rozvrh tréninků</h1>
+<main class="w pg rz"><h1>Rozvrh tréninků</h1>
 <p class="lead">Platí od 2. 9. 2026, rozvrh se mění po půl roce. Trénujeme v Tělocvičně 8. ZŠ, Beethovenova ul., Chomutov (vedle hasičů).</p>
 <div class="box">Přihlášky přijímáme po celý rok, nábory od 1. 8. 2026. Na zkušební tréninky se stačí nahlásit telefonicky: <a href="tel:+420777339118">777 339 118</a>.</div>
-<div id="rz"></div>
+<div id="rz" class="rz-grid"></div>
 <div class="box" style="margin-top:28px"><b>IT = individuální tréninky.</b> Sóla, dua, malé skupiny a doučování sestav a techniky (skoky, rotace). Domluvte si tréninky včas, s tréninky malých skupin vás trenéři osloví sami. Individuální tréninky si mohou domlouvat i ti, co nesoutěží v podzimní lize.</div>
 <p class="note" style="opacity:.75;line-height:1.5">Soutěžní týmy trénují od září do prosince 2× týdně a o víkendech individuálně, skupinově a na fyzičku. Od ledna do června 3–4× týdně včetně víkendů. Příprava a Dance Mix trénují 1× týdně.</p></main>
 <section class="w" id="kontakt"></section>
@@ -88,7 +97,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
-h("#rz",DNY.map((d,i)=>`<section class="den"><h2>${d}</h2><ul class="sl">${R.filter(e=>e.d===i).map(e=>`<li class="k-${e.k}"><b>${e.t}</b><span><i>${e.n==='IT'?'IT':e.n}</i>${e.n==='IT'?'individuální tréninky':e.k==='n'?'nesoutěžní tým':'soutěžní tým'}${e.x?' <small>('+e.x+')</small>':''}</span></li>`).join('')}</ul></section>`).join(''));
+h("#rz",DNY.map((d,i)=>`<section class="den"><h2>${d}</h2><ul class="sl">${R.filter(e=>e.d===i).map(e=>`<li class="k-${e.k}"><b>${e.t}</b><span><i>${e.n==='IT'?'IT':e.n}</i><span class="tp">${e.n==='IT'?'individuální tréninky':e.k==='n'?'nesoutěžní tým':'soutěžní tým'}${e.x?' <small>('+e.x+')</small>':''}</span></span></li>`).join('')}</ul></section>`).join(''));
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cv.style.background='linear-gradient(160deg,#000,#26040a 40%,#000 65%,#1c0307)';
