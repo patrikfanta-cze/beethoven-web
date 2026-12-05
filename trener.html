@@ -90,7 +90,13 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .tab td b{white-space:nowrap}
 .tt{list-style:none}.tt li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:1.1rem}.tt b{font-stretch:125%}.tt span{text-align:right}
 @media(max-width:560px){.tt li{flex-direction:column;gap:4px}.tt span{text-align:left}}
-@media(max-width:560px){.rz-grid .sl li{grid-template-columns:118px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
+.ctr .rl>summary{justify-content:center;gap:16px;text-align:center}.ctr .rl,.ctr .rb,.card{text-align:center}
+.ctr .dl,.card .dl{grid-template-columns:1fr;gap:0;margin:0}.ctr .dl dt,.card .dl dt{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-top:12px}.ctr .dl dd,.card .dl dd{margin:0 0 2px;font-size:1.08rem}
+.ctr .tt li,.card .tt li,.hd~.sec .tt li{flex-direction:column;align-items:center;gap:2px;text-align:center}.ctr .tt span,.card .tt span,.hd~.sec .tt span{text-align:center}.hd~.sec .tt{text-align:center}
+.ctr .tab td,.ctr .tab th{text-align:center}
+.rz-grid .sl li{grid-template-columns:124px 270px;justify-content:center;text-align:left}
+.hd>div{text-align:center}.hd>div p{margin-inline:auto}
+@media(max-width:560px){.rz-grid .sl li{grid-template-columns:112px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
 @media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 
 .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end;padding-top:10px}
