@@ -30,10 +30,10 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .hd>img{width:100%;aspect-ratio:4/5;object-fit:cover}
 .hd h1{padding:0 0 8px}.hd p{line-height:1.6;max-width:46ch}.hd q{display:block;margin:14px 0;font-size:1.25rem;font-weight:700}
 .sec h2{margin-bottom:8px}.note{opacity:.75;margin-bottom:18px;line-height:1.5}
-.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ig img{width:100%;aspect-ratio:1;object-fit:cover;transition:filter .25s}.ig a:hover img{filter:brightness(1.15)}
+.ig{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;cursor:grab;padding-bottom:8px;scrollbar-color:var(--red) #ffffff1f}.ig.drag{cursor:grabbing;scroll-snap-type:none}.ig a{flex:0 0 min(300px,72%);scroll-snap-align:start}.ig img{width:100%;aspect-ratio:1;object-fit:cover;transition:filter .25s;-webkit-user-drag:none;user-select:none}.ig a:hover img{filter:brightness(1.15)}
 .tt{list-style:none}.tt li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.15rem}.tt b{font-stretch:125%}
 .btn{display:flex;gap:10px;flex-wrap:wrap}.btn a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-weight:800;text-decoration:none;background:var(--red)}.btn a+a{background:#ffffff1f}
-@media(max-width:760px){.hd{grid-template-columns:1fr}.ig{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.hd{grid-template-columns:1fr}}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
 <header class="w top"><a href="./"><img src="img/logo.jpg" alt="Beethoven Dance Center, úvod"></a><nav><a href="udaje.html">Povinné údaje</a><a href="./#treneri">Všichni trenéři</a><a href="#kontakt">Kontakt</a><a href="https://beethovendc.trial.eos.cz/login">Přihlášení</a></nav></header>
@@ -48,9 +48,15 @@ document.title=t.name+', Beethoven DC';
 const casy=t.teams.length?t.teams.slice(0,3).map((x,i)=>[x,['Pondělí 16:00–17:30','Středa 17:30–19:00','Pátek 15:00–16:30'][i]]):[['Workshopy','Podle domluvy']];
 const tel={0:'+420777339118',1:'+420605519756'}[T.indexOf(t)];
 h("#m",`<div class="hd"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><div><h1>${t.name}</h1><p><b>${t.role}</b>${t.teams.length?', týmy '+t.teams.join(', '):''}</p><q>${t.motto}</q><p>${t.more.join('<br>')}</p></div></div>
-<section class="sec"><h2>${t.nick} na Instagramu</h2><p class="note">Ukázka. Po připojení účtu se tu zobrazí 4 poslední příspěvky a odkaz na profil.</p><div class="ig">${[t.alt,'show','skok','formace'].map(x=>`<a href="https://www.instagram.com/beethovendcchomutov/"><img src="img/${x}.jpg" alt="Ukázkový příspěvek"></a>`).join('')}</div></section>
+<section class="sec"><h2>${t.nick} na Instagramu</h2><p class="note">Ukázka. Fotky posouvej myší nebo prstem do strany. Po připojení účtu se tu zobrazí poslední příspěvky a odkaz na profil.</p><div class="ig">${[t.alt,'show','skok','formace','duet','akro','medaile','mistri'].map(x=>`<a href="https://www.instagram.com/beethovendcchomutov/"><img src="img/${x}.jpg" alt="Ukázkový příspěvek"></a>`).join('')}</div></section>
 <section class="sec"><h2>Kdy trénuje</h2><p class="note">Ukázkové časy, nejsou skutečný rozvrh.</p><ul class="tt">${casy.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join('')}</ul></section>
 <section class="sec"><h2>Napiš nebo zavolej</h2><p class="note">${tel?'Telefon z webu klubu.':'Zatím přes kontakty klubu, vlastní kontakt doplníme.'}</p><p class="btn"><a href="tel:${tel||'+420777339118'}">${tel?'Zavolat':'Zavolat klubu'}</a><a href="mailto:beethovendcchomutov@seznam.cz?subject=${encodeURIComponent('Dotaz pro: '+t.name)}">Napsat e-mail</a></p></section>`);
+const ig=document.querySelector('.ig');let dx=0,sx=0,sl=0,mv=0;
+ig.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=1;mv=0;sx=e.clientX;sl=ig.scrollLeft;ig.classList.add('drag')});
+addEventListener('pointermove',e=>{if(!dx)return;mv=Math.abs(e.clientX-sx);ig.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{dx=0;ig.classList.remove('drag')});
+ig.addEventListener('dragstart',e=>e.preventDefault());
+ig.addEventListener('click',e=>{if(mv>5)e.preventDefault()},true);
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cv.style.background='linear-gradient(160deg,#000,#26040a 40%,#000 65%,#1c0307)';
