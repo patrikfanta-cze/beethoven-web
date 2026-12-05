@@ -19,29 +19,71 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .chips{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:12px}.chips i{font-style:normal;font-weight:700;background:var(--red);padding:5px 12px;font-size:.9rem}
 .sec{padding:80px 0 0}.sec>h2{margin-bottom:22px}
 .as{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.as img{aspect-ratio:3/4;object-fit:cover;width:100%}.as figcaption{padding:8px 0;font-weight:700}.as small{display:block;font-weight:400;opacity:.75}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two div{position:relative;min-height:340px;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.two a img{position:absolute;inset:0}.two p a{display:inline;text-decoration:underline;text-underline-offset:4px}.two div{position:relative;min-height:340px;display:flex;align-items:flex-end;padding:20px;overflow:hidden}
 .two img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.two div:hover img{transform:scale(1.03)}
 .two p{position:relative;background:#000d;padding:14px 18px;line-height:1.5}.two strong{display:block;font-size:1.4rem;font-stretch:125%}
 .mq{overflow:hidden;margin-top:80px}.mq div{display:flex;width:max-content;animation:m 40s linear infinite}.mq:hover div{animation-play-state:paused}.mq img{height:230px;width:auto;margin-right:6px}
 @keyframes m{to{transform:translateX(-50%)}}
 @media(max-width:760px){.acc{flex-direction:column;height:auto}.p{flex:none;height:72px;transition:height .45s}.p.on{flex:none;height:500px}.p b,.p.on b{writing-mode:horizontal-tb;transform:none;left:16px;top:18px;bottom:auto;font-size:1.5rem}.two{grid-template-columns:1fr}.as{grid-template-columns:repeat(2,1fr)}}
+
+.top nav{align-items:center}.dd{position:relative}
+.top nav button{font-weight:600;padding:12px 0;font-size:inherit}.top nav button::after{content:" ▾";font-size:.7em}
+.top nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;position:absolute;left:0;top:100%;z-index:30;background:#000f;border:1px solid var(--line);min-width:250px;padding:6px 0}
+.dd.open .menu{display:block}@media(hover:hover){.dd:hover .menu{display:block}}
+.top nav .menu a{display:block;padding:11px 18px;white-space:nowrap}.top nav .menu a:hover{background:var(--red);text-decoration:none}
+@media(max-width:760px){.menu{position:static;border:0;background:none;min-width:0}.top nav .menu a{white-space:normal;padding-left:12px}}
+.pg h1{max-width:none}.pg>.lead{margin-bottom:24px}
+.rl{border-top:1px solid var(--line)}.rl:last-of-type{border-bottom:1px solid var(--line)}
+.rl>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-stretch:125%;font-weight:800;font-size:clamp(1.2rem,2.4vw,1.8rem);min-height:56px}
+.rl>summary::-webkit-details-marker{display:none}.rl>summary::after{content:"+";font-size:1.6em;line-height:1}.rl[open]>summary::after{content:"–"}
+.rl .rl>summary{font-size:1.15rem;padding:16px 0;font-weight:700}.rl .rl{border-color:#ffffff1a;margin-left:2px}
+.rb{padding:0 0 26px;line-height:1.65;max-width:75ch}.rb p+p{margin-top:10px}.rb em{opacity:.65}
+.dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:8px 20px;margin:8px 0 16px}.dl dt{opacity:.7}.dl dd{margin:0}
+.den{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:150px 1fr;gap:10px 24px}.den h2{font-size:1.3rem}
+.sl{list-style:none;display:grid;gap:8px}.sl li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;align-items:baseline}
+.sl b{font-stretch:110%;font-variant-numeric:tabular-nums}.sl i{font-style:normal;font-weight:800;padding:2px 10px;margin-right:8px;background:var(--red)}
+.sl .k-n i{background:#ffffff26}.sl .k-i i{background:none;border:1px solid #ffffff55;font-weight:600}.sl small{opacity:.75}
+.tab{width:100%;border-collapse:collapse}.tab td,.tab th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tab th{opacity:.7;font-weight:600}
+.box{background:#ffffff14;padding:18px 20px;margin-bottom:24px;line-height:1.6;max-width:75ch}
+.two a{display:flex;color:inherit;text-decoration:none}
+.tw{overflow-x:auto}
+@media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
-<header class="w top"><img src="img/logo.jpg" alt="Beethoven Dance Center"><nav><a href="udaje.html">Povinné údaje</a><a href="#treneri">Trenéři</a><a href="#kurzy">Kurzy</a><a href="#kontakt">Kontakt</a><a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
+<header class="w top"><a href="index.html"><img src="img/logo.jpg" alt="Beethoven Dance Center, úvod"></a><nav>
+<div class="dd"><button aria-expanded="false">Info servis</button><div class="menu"><a href="udaje.html#povinne">Povinné údaje</a><a href="udaje.html#kontakty">Kontakty</a><a href="udaje.html#legislativa">Legislativa a řády</a><a href="udaje.html#osobni-udaje">Ochrana osobních údajů a focení</a><a href="udaje.html#dotace">Dotace</a></div></div>
+<a href="index.html#treneri">Trenéři</a><a href="rozvrh.html">Rozvrh tréninků</a>
+<div class="dd"><button aria-expanded="false">Týmy</button><div class="menu"><a href="tymy.html#soutezni">Soutěžní týmy</a><a href="tymy.html#nesoutezni">Nesoutěžní týmy</a></div></div>
+<div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="souteze.html#dancefever">Dance Fever 2027</a><a href="souteze.html#kalendar">Kalendář soutěží 2027</a><a href="souteze.html#soustredeni">Letní soustředění</a><a href="souteze.html#liga">Liga a formace</a></div></div>
+<a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
 
 <canvas class="bgv" aria-hidden="true"></canvas>
 <main class="w"><h1>Tančíme v Chomutově od roku 2000</h1><p class="lead">Mistři republiky, Evropy i světa. A lidé, kteří je to naučili. Vyber si trenéra.</p>
 <div id="treneri" class="acc"></div>
 <section class="sec"><h2>Asistenti, kteří začínají trénovat</h2><div class="as" id="as"></div></section>
-<section class="sec" id="kurzy"><h2>Kurzy</h2><div class="two"><div><img src="img/medaile.jpg" alt="Soutěžní tým s medailemi"><p><strong>Soutěžní týmy</strong>Soutěže, kostýmy a boj o medaile.</p></div><div><img src="img/deti-skok.jpg" alt="Děti z kurzu ve výskoku"><p><strong>Nesoutěžní kurzy</strong>Od nejmenších po maminky, pro radost.</p></div></div></section></main>
+<section class="sec" id="tymy"><h2>Týmy a soutěže</h2><div class="two">
+<div><a href="tymy.html#soutezni"><img src="img/medaile.jpg" alt="Soutěžní tým s medailemi"></a><p><strong>Soutěžní týmy</strong>MINI D2, MINI D1, D1, J1, HVK. <a href="tymy.html#soutezni">Přehled týmů</a></p></div>
+<div><a href="tymy.html#nesoutezni"><img src="img/deti-skok.jpg" alt="Děti ve výskoku"></a><p><strong>Nesoutěžní týmy</strong>Příprava a Dance Mix. <a href="tymy.html#nesoutezni">Přehled týmů</a></p></div>
+<div><a href="souteze.html#dancefever"><img src="img/mistri.jpg" alt="Mistři na stupních vítězů"></a><p><strong>Organizujeme soutěže</strong>Dance Fever 2027, mistrovství Evropy v disco dance, 17.–20. 6. v Chomutově. <a href="souteze.html#dancefever">Více</a></p></div>
+<div><a href="rozvrh.html"><img src="img/show.jpg" alt="Taneční show"></a><p><strong>Rozvrh tréninků</strong>Kdy a kde trénujeme. <a href="rozvrh.html">Rozvrh</a></p></div></div></section></main>
 <div class="mq" aria-hidden="true"><div id="mq"></div></div>
 <section class="w" id="kontakt"></section>
 <script src="data.js"></script>
 <script>h("#kontakt",kontakt());
 
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{const d=b.parentNode,o=!d.classList.contains('open');
+document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded',false)});
+d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);e.stopPropagation()});
+document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded',false)}));
+const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
+for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
+addEventListener('hashchange',op);addEventListener('load',op);
+
+
 h("#treneri",T.map((t,i)=>`<button class="p${i?'':' on'}" aria-expanded="${!i}"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><b>${t.nick}</b><span class="i"><em>${t.name}</em><span>${t.role}. „${t.motto}“</span><span class="chips">${(t.teams.length?t.teams:t.more).map(x=>`<i>${x}</i>`).join('')}</span></span></button>`).join(''));
 const P=[...document.querySelectorAll('.p')],on=p=>P.forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-expanded',x===p)});
-P.forEach(p=>{p.onfocus=()=>on(p);p.onclick=()=>location.href='trener.html?t='+P.indexOf(p);if(matchMedia('(hover:hover)').matches)p.onmouseenter=()=>on(p)});
+P.forEach(p=>{p.onclick=p.onfocus=()=>on(p);p.onclick=()=>location.href='trener.html?t='+P.indexOf(p);if(matchMedia('(hover:hover)').matches)p.onmouseenter=()=>on(p)});
 h("#as",A.map(a=>`<figure><img src="img/${a.img}.jpg" alt="${a.name}"><figcaption>${a.name}<small>${a.what}</small></figcaption></figure>`).join(''));
 const m=['show','formace','skok','mistri','duet','akro'].map(x=>`<img src="img/${x}.jpg" alt="">`).join('');h("#mq",m+m);
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta

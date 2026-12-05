@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Povinně zveřejňované údaje, Beethoven DC</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<title>Info servis, Beethoven DC</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
 <style>
 .bgv{position:fixed;inset:0;width:100%;height:100%;z-index:-1}body{background:transparent}html{background:#000}
 body{font-family:Archivo,sans-serif;color:#fff;--line:#ffffff2b;--red:#d80f18}
@@ -26,27 +26,57 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 @keyframes m{to{transform:translateX(-50%)}}
 @media(max-width:760px){.acc{flex-direction:column;height:auto}.p{flex:none;height:72px;transition:height .45s}.p.on{flex:none;height:500px}.p b,.p.on b{writing-mode:horizontal-tb;transform:none;left:16px;top:18px;bottom:auto;font-size:1.5rem}.two{grid-template-columns:1fr}.as{grid-template-columns:repeat(2,1fr)}}
 
-.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end;padding-top:10px}
-.hd>img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.hd h1{padding:0 0 8px}.hd p{line-height:1.6;max-width:46ch}.hd q{display:block;margin:14px 0;font-size:1.25rem;font-weight:700}
-.sec h2{margin-bottom:8px}.note{opacity:.75;margin-bottom:18px;line-height:1.5}
-.ig{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;cursor:grab;padding-bottom:8px;scrollbar-color:var(--red) #ffffff1f}.ig.drag{cursor:grabbing;scroll-snap-type:none}.ig a{flex:0 0 min(300px,72%);scroll-snap-align:start}.ig img{width:100%;aspect-ratio:1;object-fit:cover;transition:filter .25s;-webkit-user-drag:none;user-select:none}.ig a:hover img{filter:brightness(1.15)}
-.tt{list-style:none}.tt li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.15rem}.tt b{font-stretch:125%}
-.btn{display:flex;gap:10px;flex-wrap:wrap}.btn a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-weight:800;text-decoration:none;background:var(--red)}.btn a+a{background:#ffffff1f}
-@media(max-width:760px){.hd{grid-template-columns:1fr}}
-
-.ud h1{max-width:none}.ud>p{opacity:.8;line-height:1.6;margin-bottom:24px;max-width:60ch}
-.r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line);line-height:1.7}
-.r h2{font-size:1.05rem}.r a{overflow-wrap:anywhere}.r em{opacity:.65}
-.obsah{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px}.obsah a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:#ffffff14;text-decoration:none;font-weight:600}.obsah a:hover{background:var(--red)}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line)}
-@media(max-width:760px){.r{grid-template-columns:minmax(0,1fr)}}
+.top nav{align-items:center}.dd{position:relative}
+.top nav button{font-weight:600;padding:12px 0;font-size:inherit}.top nav button::after{content:" ▾";font-size:.7em}
+.top nav button:hover{text-decoration:underline;text-underline-offset:6px}
+.menu{display:none;position:absolute;left:0;top:100%;z-index:30;background:#000f;border:1px solid var(--line);min-width:250px;padding:6px 0}
+.dd.open .menu{display:block}@media(hover:hover){.dd:hover .menu{display:block}}
+.top nav .menu a{display:block;padding:11px 18px;white-space:nowrap}.top nav .menu a:hover{background:var(--red);text-decoration:none}
+@media(max-width:760px){.menu{position:static;border:0;background:none;min-width:0}.top nav .menu a{white-space:normal;padding-left:12px}}
+.pg h1{max-width:none}.pg>.lead{margin-bottom:24px}
+.rl{border-top:1px solid var(--line)}.rl:last-of-type{border-bottom:1px solid var(--line)}
+.rl>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;font-stretch:125%;font-weight:800;font-size:clamp(1.2rem,2.4vw,1.8rem);min-height:56px}
+.rl>summary::-webkit-details-marker{display:none}.rl>summary::after{content:"+";font-size:1.6em;line-height:1}.rl[open]>summary::after{content:"–"}
+.rl .rl>summary{font-size:1.15rem;padding:16px 0;font-weight:700}.rl .rl{border-color:#ffffff1a;margin-left:2px}
+.rb{padding:0 0 26px;line-height:1.65;max-width:75ch}.rb p+p{margin-top:10px}.rb em{opacity:.65}
+.dl{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:8px 20px;margin:8px 0 16px}.dl dt{opacity:.7}.dl dd{margin:0}
+.den{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:150px 1fr;gap:10px 24px}.den h2{font-size:1.3rem}
+.sl{list-style:none;display:grid;gap:8px}.sl li{display:grid;grid-template-columns:120px 1fr;gap:4px 16px;align-items:baseline}
+.sl b{font-stretch:110%;font-variant-numeric:tabular-nums}.sl i{font-style:normal;font-weight:800;padding:2px 10px;margin-right:8px;background:var(--red)}
+.sl .k-n i{background:#ffffff26}.sl .k-i i{background:none;border:1px solid #ffffff55;font-weight:600}.sl small{opacity:.75}
+.tab{width:100%;border-collapse:collapse}.tab td,.tab th{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tab th{opacity:.7;font-weight:600}
+.box{background:#ffffff14;padding:18px 20px;margin-bottom:24px;line-height:1.6;max-width:75ch}
+.two a{display:flex;color:inherit;text-decoration:none}
+.tw{overflow-x:auto}
+@media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
-<header class="w top"><a href="./"><img src="img/logo.jpg" alt="Beethoven Dance Center, úvod"></a><nav><a href="./">Úvod</a><a href="./#treneri">Trenéři</a><a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
+<header class="w top"><a href="index.html"><img src="img/logo.jpg" alt="Beethoven Dance Center, úvod"></a><nav>
+<div class="dd"><button aria-expanded="false">Info servis</button><div class="menu"><a href="udaje.html#povinne">Povinné údaje</a><a href="udaje.html#kontakty">Kontakty</a><a href="udaje.html#legislativa">Legislativa a řády</a><a href="udaje.html#osobni-udaje">Ochrana osobních údajů a focení</a><a href="udaje.html#dotace">Dotace</a></div></div>
+<a href="index.html#treneri">Trenéři</a><a href="rozvrh.html">Rozvrh tréninků</a>
+<div class="dd"><button aria-expanded="false">Týmy</button><div class="menu"><a href="tymy.html#soutezni">Soutěžní týmy</a><a href="tymy.html#nesoutezni">Nesoutěžní týmy</a></div></div>
+<div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="souteze.html#dancefever">Dance Fever 2027</a><a href="souteze.html#kalendar">Kalendář soutěží 2027</a><a href="souteze.html#soustredeni">Letní soustředění</a><a href="souteze.html#liga">Liga a formace</a></div></div>
+<a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
 <canvas class="bgv" aria-hidden="true"></canvas>
-<main class="w ud"><h1>Povinně zveřejňované údaje</h1><p>Údaje o spolku a o využití dotací na jednom místě.</p><nav class="obsah" aria-label="Obsah stránky"><a href="#r0">Název</a><a href="#r1">Právní forma a založení</a><a href="#r2">IČO</a><a href="#r3">Sídlo</a><a href="#r4">Kontaktní spojení</a><a href="#r5">Kdo spolek zastupuje</a><a href="#r6">Organizační struktura</a><a href="#r7">Bankovní spojení</a><a href="#r8">Daň z přidané hodnoty</a><a href="#r9">Dotace</a><a href="#r10">Dokumenty</a><a href="#r11">Ochrana osobních údajů a focení</a></nav><section class="r" id="r0"><h2>Název</h2><div class="tw">Taneční klub Beethoven D.C.</div></section><section class="r" id="r1"><h2>Právní forma a založení</h2><div class="tw">Spolek, vznik 15. 9. 2000. Spisová značka L 3903 u Krajského soudu v Ústí nad Labem.</div></section><section class="r" id="r2"><h2>IČO</h2><div class="tw">70892709</div></section><section class="r" id="r3"><h2>Sídlo</h2><div class="tw">Bezručova 4268, 430 01 Chomutov</div></section><section class="r" id="r4"><h2>Kontaktní spojení</h2><div class="tw">Telefon <a href="tel:+420777339118">+420 777 339 118</a><br>E-mail <a href="mailto:beethovendcchomutov@seznam.cz">beethovendcchomutov@seznam.cz</a><br>Kancelář: ZŠ Beethovenova 662/21, Chomutov, denně od 15:30</div></section><section class="r" id="r5"><h2>Kdo spolek zastupuje</h2><div class="tw"><em>doplní klub</em></div></section><section class="r" id="r6"><h2>Organizační struktura</h2><div class="tw">Zakladatelka a majitelka tanečního centra: Mgr. Eva Vlková. Orgány spolku <em>doplní klub</em>.</div></section><section class="r" id="r7"><h2>Bankovní spojení</h2><div class="tw"><em>doplní klub</em></div></section><section class="r" id="r8"><h2>Daň z přidané hodnoty</h2><div class="tw"><em>doplní klub</em></div></section><section class="r" id="r9"><h2>Dotace</h2><div class="tw"><table><tr><th>Rok</th><th>Poskytovatel</th><th>Částka</th><th>Účel</th><th>Vyúčtování</th></tr><tr><td colspan="5"><em>doplní klub</em></td></tr></table></div></section><section class="r" id="r10"><h2>Dokumenty</h2><div class="tw">Stanovy: <em>doplní klub</em><br>Výroční zprávy: <em>doplní klub</em><br>Účetní závěrky: <em>doplní klub</em><br><a href="https://or.justice.cz/ias/ui/rejstrik-$firma?ico=70892709">Záznam ve veřejném rejstříku</a></div></section><section class="r" id="r11"><h2>Ochrana osobních údajů a focení</h2><div class="tw"><em>doplní klub</em></div></section></main>
-<script src="data.js"></script><script>
+<main class="w pg"><h1>Info servis</h1>
+<p class="lead">Kontakty, údaje o spolku a dokumenty na jednom místě.</p>
+<details class="rl" id="povinne" open><summary>Povinné údaje</summary><div class="rb"><dl class="dl"><dt>Název</dt><dd>Taneční klub Beethoven D.C.</dd><dt>Právní forma a založení</dt><dd>Spolek, vznik 15. 9. 2000. Spisová značka L 3903 u Krajského soudu v Ústí nad Labem.</dd><dt>IČO</dt><dd>70892709</dd><dt>Sídlo</dt><dd>Bezručova 4268, 430 01 Chomutov</dd><dt>Kdo spolek zastupuje</dt><dd><em>doplní klub</em></dd><dt>Organizační struktura</dt><dd>Zakladatelka a majitelka tanečního centra: Mgr. Eva Vlková. Orgány spolku <em>doplní klub</em>.</dd><dt>Bankovní spojení</dt><dd><em>doplní klub</em></dd><dt>Daň z přidané hodnoty</dt><dd><em>doplní klub</em></dd><dt>Dokumenty</dt><dd>Stanovy: <em>doplní klub</em><br>Výroční zprávy: <em>doplní klub</em><br>Účetní závěrky: <em>doplní klub</em><br><a href="https://or.justice.cz/ias/ui/rejstrik-$firma?ico=70892709">Záznam ve veřejném rejstříku</a></dd></dl></div></details>
+<details class="rl" id="kontakty"><summary>Kontakty</summary><div class="rb"><p>Kancelář: ZŠ Beethovenova 662/21, Chomutov, denně od 15:30.<br>Telefon: <a href="tel:+420777339118">+420 777 339 118</a><br>E-mail: <a href="mailto:beethovendcchomutov@seznam.cz">beethovendcchomutov@seznam.cz</a><br>Instagram: <a href="https://www.instagram.com/beethovendcchomutov/">@beethovendcchomutov</a></p></div></details>
+<details class="rl" id="legislativa"><summary>Legislativa a řády</summary><div class="rb"><p>Stanovy, klubový řád a další dokumenty: <em>doplní klub</em></p></div></details>
+<details class="rl" id="osobni-udaje"><summary>Ochrana osobních údajů a focení</summary><div class="rb"><p>Zásady ochrany osobních údajů a informace o souhlasech s focením: <em>doplní klub</em></p></div></details>
+<details class="rl" id="dotace"><summary>Dotace</summary><div class="rb"><p style="font-size:.95rem">Klub je podporován z veřejných zdrojů. Přehled přijatých dotací (rok, poskytovatel, částka) doplní klub.</p><div class="tw"><table class="tab" style="font-size:.95rem"><tr><th>Rok</th><th>Poskytovatel</th><th>Částka</th></tr><tr><td colspan="3"><em>doplní klub</em></td></tr></table></div></div></details></main>
+<section class="w" id="kontakt"></section>
+<script src="data.js"></script>
+<script>h("#kontakt",kontakt());
+
+document.querySelectorAll('.dd>button').forEach(b=>b.onclick=e=>{const d=b.parentNode,o=!d.classList.contains('open');
+document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded',false)});
+d.classList.toggle('open',o);b.setAttribute('aria-expanded',o);e.stopPropagation()});
+document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded',false)}));
+const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
+for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
+addEventListener('hashchange',op);addEventListener('load',op);
+
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cv.style.background='linear-gradient(160deg,#000,#26040a 40%,#000 65%,#1c0307)';

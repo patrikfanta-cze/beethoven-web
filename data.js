@@ -1,10 +1,10 @@
-// Údaje převzaté z beethovendc.com (26. 11. 2026) – týmy a funkce nechat klub zkontrolovat.
+// Trenéři z beethovendc.com (26. 11. 2026), týmy podle rozvrhu klubu od 2. 9. 2026 (grafiky z WhatsAppu 5. 12.). Nechat klub zkontrolovat.
 window.T = [
- {nick:'Evča',name:'Mgr. Eva Vlková',role:'Zakladatelka a majitelka',teams:['D1','Dance mix','Přípravky'],more:['Prezidentka Czech Dance Organization','Mezinárodní porotkyně IDO','Manažerka organizačního týmu'],motto:'vizionář, workoholik, pyšná mamča syna Adama',img:'eva',alt:'eva-les'},
- {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',role:'Choreografka a trenérka',teams:['JVK','HVK','Dance Fitness'],more:['Sóla, dua, malé skupiny, formace','Viceprezidentka CDO pro Ústecký kraj','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
- {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['D1'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',alt:'paja-2'},
- {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['JVK','HVK'],more:['Sóla, dua, malé skupiny'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'76% 20%',alt:'aja-les'},
- {nick:'Alička',name:'Alice Svobodová',role:'Choreografka a trenérka',teams:['JVK','HVK'],more:['Sóla, dua, malé skupiny'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'},
+ {nick:'Evča',name:'Mgr. Eva Vlková',role:'Zakladatelka a majitelka',teams:['Příprava','MINI D1','MINI D2'],more:['Prezidentka Czech Dance Organization','Mezinárodní porotkyně IDO','Manažerka organizačního týmu'],motto:'vizionář, workoholik, pyšná mamča syna Adama',img:'eva',alt:'eva-les'},
+ {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace','Viceprezidentka CDO pro Ústecký kraj','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
+ {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',alt:'paja-2'},
+ {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'76% 20%',alt:'aja-les'},
+ {nick:'Alička',name:'Alice Svobodová',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'},
  {nick:'Šachy',name:'Michaela Šachová',role:'Externí spolupracovnice',teams:[],more:['Pedagožka na základní škole','Porotkyně CDO'],motto:'stage manager, pejskař, srdcař, motivátor',img:'michaela',alt:'michaela-2'},
  {nick:'Koudy',name:'Mgr. Eva Koudelová',role:'Externí spolupracovnice',teams:[],more:['Pedagožka na základní škole','Moderátorka'],motto:'snowboarďák, videomaker, běžec, srdcař',img:'koudy',alt:'koudy-les'}
 ];
@@ -24,4 +24,37 @@ window.kontakt = () => `
  <li><a href="tel:+420605519756">+420 605 519 756</a><span>Lída Karlík Fišrová, choreografka</span></li>
  <li><a href="mailto:beethovendcchomutov@seznam.cz">beethovendcchomutov@seznam.cz</a><span>nábor a dotazy</span></li>
  <li><a href="https://www.instagram.com/beethovendcchomutov/">@beethovendcchomutov</a><span>Instagram klubu</span></li></ul></div>
- <footer><span>Taneční klub Beethoven D.C., IČO 70892709. Fotografie: archiv klubu.</span><span>Návrh webu: <a href="https://patrikfanta.cz/">Patrik Fanta</a></span></footer>`;
+ <div class="pod"><img src="img/podpora.png" alt="Finanční podpora: Město Chomutov, Národní sportovní agentura, Czech Dance Organization, IDO"></div>
+ <footer><span>Taneční klub Beethoven D.C., IČO 70892709. Fotografie: archiv klubu. <a href="udaje.html#dotace">Dotace</a></span><span>Návrh webu: <a href="https://patrikfanta.cz/">Patrik Fanta</a></span></footer>`;
+
+// Rozvrh od 2. 9. 2026 (mění se po půl roce). d: 0 po … 5 so; k: s soutěžní, n nesoutěžní, i individuální
+window.R = [
+ {d:0,t:'15:30–16:30',n:'IT',k:'i'},{d:0,t:'16:30–17:30',n:'Dance Mix',k:'n'},{d:0,t:'17:30–19:00',n:'D1',k:'s'},{d:0,t:'19:00–20:00',n:'IT',k:'i'},
+ {d:1,t:'16:00–17:00',n:'IT',k:'i'},{d:1,t:'17:00–19:00',n:'J1',k:'s'},{d:1,t:'19:00–20:00',n:'IT',k:'i'},
+ {d:2,t:'15:30–16:30',n:'MINI D2',k:'s'},{d:2,t:'16:30–17:50',n:'MINI D1',k:'s'},{d:2,t:'17:50–19:10',n:'D1',k:'s'},{d:2,t:'19:15–20:45',n:'HVK',k:'s'},
+ {d:3,t:'16:00–16:50',n:'Příprava',k:'n'},{d:3,t:'17:00–19:00',n:'J1',k:'s'},{d:3,t:'19:00–20:00',n:'HVK 2',k:'s'},
+ {d:4,t:'15:30–17:00',n:'MINI D2',k:'s'},{d:4,t:'17:00–18:30',n:'MINI D1',k:'s'},{d:4,t:'18:30–19:30',n:'IT',k:'i'},{d:4,t:'19:30–21:00',n:'HVK',k:'s'},
+ {d:5,t:'8:00–9:00',n:'MINI D2, MINI D1',k:'s',x:'piruety, fyzička, stage prezentace sóla a dua'},{d:5,t:'9:00–10:00',n:'D1',k:'s',x:'piruety, skoky, fyzička (povinné)'},
+ {d:5,t:'podle trenéra',n:'IT',k:'i',x:'sólo, duo, malé skupiny (so + ne)'}
+];
+window.DNY = ['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];
+window.ZK = ['Po','Út','St','Čt','Pá','So'];
+window.TM = [
+ {id:'mini-d2',n:'MINI D2',k:'s',vek:'ročníky 2020–2022',tr:'Eva Vlková',u:'vítěz MČR 2026'},
+ {id:'mini-d1',n:'MINI D1',k:'s',vek:'ročníky 2018–2020',tr:'Eva Vlková',u:'2. místo MČR 2026'},
+ {id:'d1',n:'D1',k:'s',vek:'8–12 let',tr:'Alexandra Štejnarová',u:'vicemistr ČR 2026'},
+ {id:'j1',n:'J1',k:'s',vek:'12–15 let',tr:'Lída Karlík Fišrová, Alice Svobodová',u:'mistři ČR 2026'},
+ {id:'hvk',n:'HVK',k:'s',vek:'od 16 let',tr:'Lída Karlík Fišrová',u:'vicemistři ČR 2026'},
+ {id:'hvk2',n:'HVK 2',k:'s',vek:'hobby, ročníky 1996 a starší',tr:'Pavla Hlavatá',u:''},
+ {id:'priprava',n:'Příprava',k:'n',vek:'ročníky 2020–2022',tr:'Eva Vlková',u:'v září a říjnu se rozhoduje, zda přejít do soutěžního týmu MINI D2'},
+ {id:'dancemix',n:'Dance Mix',k:'n',vek:'ročníky 2019 a starší',tr:'',u:''}
+];
+window.casy = n => R.filter(e => e.n.split(', ').includes(n) && e.k !== 'i').map(e => ZK[e.d] + ' ' + e.t);
+window.S = [
+ {d:'březen 2027 (upřesní se)',m:'Louny, Elitery',s:'Pohárová soutěž, formace'},
+ {d:'11. 4. 2027',m:'Jablonec nad Nisou',s:'Regionální kolo CDM, formace'},
+ {d:'16. 5. 2027',m:'Chomutov',s:'Zemské kolo CDM, formace'},
+ {d:'29.–30. 5. 2027',m:'Praha',s:'Grand finále MČR CDM, formace'},
+ {d:'17.–20. 6. 2027',m:'Chomutov',s:'IDO mistrovství Evropy disco dance (formace, sólo, duo, malé skupiny)'},
+ {d:'14.–17. 10. 2027',m:'Bratislava',s:'IDO mistrovství světa disco dance (formace, sólo, duo, malé skupiny)'}
+];

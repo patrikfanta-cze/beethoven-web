@@ -20,3 +20,4 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 32px;font-size:.88rem;opacity:.75}
 @media(max-width:760px){.k{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.pod{padding:8px 0}.pod img{background:#fff;padding:6px 10px;width:min(420px,100%);height:auto}
