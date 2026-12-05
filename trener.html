@@ -69,6 +69,10 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .rz-grid .sl{gap:0}.rz-grid .sl li{grid-template-columns:124px 1fr;font-size:1.05rem;padding:10px 0;border-top:1px solid #ffffff1a;align-items:center}.rz-grid .sl li:first-child{border-top:0}
 .rz-grid .sl b{font-size:1.05rem}.rz-grid .sl i{font-size:.95rem;padding:3px 11px}
 .rz>.box:last-of-type,.rz>.note{max-width:760px;margin-inline:auto}.rz>.note{margin-top:20px}
+.tg{display:inline-block;font-weight:800;padding:3px 11px;margin-right:6px;background:var(--red);color:#fff;border-radius:8px;text-decoration:none;line-height:1.5}.tg:hover{filter:brightness(1.25)}
+.sl .k-n .tg{background:#ffffff26}.sl .k-i .tg{background:none;border:1px solid #ffffff55;font-weight:600}
+.sl .nt{display:block;opacity:.75;margin-top:3px;font-size:.88rem}
+#it{scroll-margin-top:20px}
 @media(max-width:560px){.rz-grid .sl li{grid-template-columns:118px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
 @media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 
@@ -106,7 +110,7 @@ const t=T[+new URLSearchParams(location.search).get('t')]||T[0];
 document.title=t.name+', Beethoven DC';
 const tel={0:'+420777339118',1:'+420605519756'}[T.indexOf(t)];
 const rad=t.teams.map(n=>`<li><b>${n}</b><span>${casy(n).join(' · ')}</span></li>`).join('');
-h("#m",`<div class="hd"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><div><h1>${t.name}</h1><p><b>${t.role}</b>${t.teams.length?', týmy '+t.teams.join(', '):''}</p><q>${t.motto}</q><p>${t.more.join('<br>')}</p></div></div>
+h("#m",`<div class="hd"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><div><h1>${t.name}</h1><p><b>${t.role}</b></p>${t.teams.length?`<p>${t.teams.map(n=>{const x=TM.find(q=>q.n===n);return `<a class="tg" href="tymy.html#${x.id}">${n}</a>`}).join('')}</p>`:''}<q>${t.motto}</q><p>${t.more.join('<br>')}</p></div></div>
 <section class="sec"><h2>${t.nick} na Instagramu</h2><p class="note">Ukázka. Fotky posouvej myší nebo prstem do strany. Po připojení účtu se tu zobrazí poslední příspěvky a odkaz na profil.</p><div class="ig">${[t.alt,'show','skok','formace','duet','akro','medaile','mistri'].map(x=>`<a href="https://www.instagram.com/beethovendcchomutov/"><img src="img/${x}.jpg" alt="Ukázkový příspěvek"></a>`).join('')}</div></section>
 <section class="sec"><h2>Kdy trénuje</h2><p class="note">Podle rozvrhu platného od 2. 9. 2026, ${rad?'týmy a časy se mění po půl roce.':'individuální tréninky si domlouvej přímo s trenérem.'}</p>${rad?`<ul class="tt">${rad}</ul>`:''}</section>
 <section class="sec"><h2>Napiš nebo zavolej</h2><p class="note">${tel?'Telefon z webu klubu.':'Zatím přes kontakty klubu, vlastní kontakt doplníme.'}</p><p class="btn"><a href="tel:${tel||'+420777339118'}">${tel?'Zavolat':'Zavolat klubu'}</a><a href="mailto:beethovendcchomutov@seznam.cz?subject=${encodeURIComponent('Dotaz pro: '+t.name)}">Napsat e-mail</a></p></section>`);
