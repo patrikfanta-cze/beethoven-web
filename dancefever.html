@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Organizujeme soutěže, Beethoven DC</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
+<title>Dance Fever, Beethoven DC</title><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
 <style>
 .bgv{position:fixed;inset:0;width:100%;height:100%;z-index:-1}body{background:transparent}html{background:#000}
 body{font-family:Archivo,sans-serif;color:#fff;--line:#ffffff2b;--red:#d80f18}
@@ -55,15 +55,16 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 <div class="dd"><button aria-expanded="false">Info servis</button><div class="menu"><a href="udaje.html#povinne">Povinné údaje</a><a href="udaje.html#kontakty">Kontakty</a><a href="udaje.html#legislativa">Legislativa a řády</a><a href="udaje.html#osobni-udaje">Ochrana osobních údajů a focení</a></div></div>
 <a href="index.html#treneri">Trenéři</a><a href="rozvrh.html">Rozvrh tréninků</a>
 <div class="dd"><button aria-expanded="false">Týmy</button><div class="menu"><a href="tymy.html#soutezni">Soutěžní týmy</a><a href="tymy.html#nesoutezni">Nesoutěžní týmy</a></div></div>
-<div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="souteze.html#dancefever">Dance Fever 2027</a><a href="souteze.html#kalendar">Kalendář soutěží 2027</a><a href="souteze.html#soustredeni">Letní soustředění</a><a href="souteze.html#liga">Liga a formace</a></div></div>
+<div class="dd"><button aria-expanded="false">Organizujeme soutěže</button><div class="menu"><a href="dancefever.html">Dance Fever</a><a href="kalendar.html">Kalendář soutěží</a><a href="soustredeni.html">Letní soustředění</a><a href="liga.html">Liga a formace</a></div></div>
 <a href="https://beethovendc.trial.eos.cz/login">Přihlášení EOS</a></nav></header>
 <canvas class="bgv" aria-hidden="true"></canvas>
-<main class="w pg"><h1>Organizujeme soutěže</h1>
-<p class="lead">Beethoven D.C. patří mezi velké pořadatele tanečních soutěží v republice.</p>
-<details class="rl" id="dancefever" open><summary>Dance Fever 2027</summary><div class="rb"><dl class="dl"><dt>Soutěž</dt><dd>IDO mistrovství Evropy disco dance</dd><dt>Kdy</dt><dd>17.–20. 6. 2027</dd><dt>Kde</dt><dd>Chomutov, zimní stadion</dd><dt>Kategorie</dt><dd>formace, sólo, duo, malé skupiny</dd></dl><p><em>Historii soutěže, odkaz na Instagram Dance Fever a výsledky na webu svazu doplní klub.</em></p></div></details>
-<details class="rl" id="liga"><summary>Liga a formace</summary><div class="rb"><p>Mistrovství Čech ve formacích (CDM) se jede v kolech: regionální kolo (11. 4. Jablonec nad Nisou), zemské kolo Čechy (16. 5. v Chomutově) a Grand finále MČR CDM (29.–30. 5. Praha). Sóla, dua a malé skupiny soutěží v podzimní lize, kde se body sčítají do bodovacího žebříčku.</p><p><em>Texty o historii doplní klub.</em></p></div></details>
-<details class="rl" id="kalendar"><summary>Kalendář soutěží 2027</summary><div class="rb tw"><table class="tab"><tr><th>Kdy</th><th>Kde</th><th>Soutěž</th></tr><tbody id="kal"></tbody></table></div></details>
-<details class="rl" id="soustredeni"><summary>Letní soustředění SDC 2027</summary><div class="rb"><p>Summer Disco Camp, letní soustředění, povinné pro soutěžáky. Sport areál Klíny.</p><dl class="dl"><dt>8.–14. 8. 2027</dt><dd>mezinárodní, JVK, HVK</dd><dt>15.–21. 8. 2027</dt><dd>MINI D2, MINI D1, D1 a zájemci z Dance Mixu a Přípravky</dd></dl></div></details></main>
+<main class="w pg"><h1>Dance Fever</h1>
+<p class="lead">Mezinárodní taneční soutěž v Chomutově, kterou pořádá Beethoven D.C.</p>
+<h2 style="margin:24px 0 10px">Dance Fever 2027</h2>
+<dl class="dl"><dt>Soutěž</dt><dd>IDO mistrovství Evropy disco dance</dd><dt>Kdy</dt><dd>17.–20. 6. 2027</dd><dt>Kde</dt><dd>Chomutov, zimní stadion</dd><dt>Kategorie</dt><dd>formace, sólo, duo, malé skupiny</dd></dl>
+<h2 style="margin:36px 0 10px">Historie soutěží</h2>
+<ul class="tt"><li><b>2026</b><span>IDO mistrovství Evropy disco dance, Chomutov</span></li><li><b>2023</b><span>IDO mistrovství světa disco dance, Chomutov (22.–25. 6.)</span></li></ul>
+<p style="margin-top:18px;opacity:.75;line-height:1.6"><em>Další ročníky a historii soutěží, odkaz na Instagram Dance Fever a výsledky na webu svazu doplní klub.</em></p></main>
 <section class="w" id="kontakt"></section>
 <script src="data.js"></script>
 <script>h("#kontakt",kontakt());
@@ -75,7 +76,7 @@ document.addEventListener('click',()=>document.querySelectorAll('.dd.open').forE
 const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(!el)return;
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
-h("#kal",S.map(s=>`<tr><td>${s.d}</td><td>${s.m}</td><td>${s.s}</td></tr>`).join(''));
+
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 cv.style.background='linear-gradient(160deg,#000,#26040a 40%,#000 65%,#1c0307)';
