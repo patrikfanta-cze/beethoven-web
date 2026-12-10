@@ -4,9 +4,14 @@ window.T = [
  {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace','Viceprezidentka CDO pro Ústecký kraj','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
  {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',alt:'paja-2'},
  {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'76% 20%',alt:'aja-les'},
- {nick:'Alička',name:'Alice Svobodová',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'},
- {nick:'Šachy',name:'Michaela Šachová',role:'Externí spolupracovnice',teams:[],more:['Pedagožka na základní škole','Porotkyně CDO'],motto:'stage manager, pejskař, srdcař, motivátor',img:'michaela',alt:'michaela-2'},
- {nick:'Koudy',name:'Mgr. Eva Koudelová',role:'Externí spolupracovnice',teams:[],more:['Pedagožka na základní škole','Moderátorka'],motto:'snowboarďák, videomaker, běžec, srdcař',img:'koudy',alt:'koudy-les'}
+ {nick:'Alička',name:'Alice Svobodová',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'}
+];
+window.D = [
+ {name:'Michaela Šachová',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
+ {name:'Eliška Francová',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
+ {name:'Niky Gajarská',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
+ {name:'Terka Svobodová',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
+ {name:'Nela Bušovská',what:'sóla, dua; MINI 2'}
 ];
 window.A = [
  {name:'Vali Hlinovská',what:'JVK, Přípravka, Dance Mix',img:'vali'},
