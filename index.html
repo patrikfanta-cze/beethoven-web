@@ -100,7 +100,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 .tile{min-height:48px;padding:0 24px;border-radius:12px;background:#ffffff1a;font-weight:800;font-stretch:110%;font-size:1.05rem;transition:background .2s}.tile:hover{background:#ffffff33}.tile.on{background:var(--red)}
 .tdetail{background:#ffffff12;border-radius:16px;padding:22px 26px;max-width:560px;margin:0 auto}
 .tdetail h3{font-size:1.5rem;font-stretch:125%;padding-bottom:12px;margin-bottom:6px;border-bottom:2px solid var(--red)}.tdetail .ph{margin-top:14px;opacity:.75}
-.p.on img{filter:grayscale(1)!important}.hd>img{filter:grayscale(1)}.dalsi{max-width:900px;margin:18px auto 0}.dalsi .tt{max-width:none;padding:0}.dalsi .tt li{font-size:1.05rem}@media(max-width:560px){.rz-grid .sl li{grid-template-columns:112px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
+.p.on img{filter:grayscale(1)!important}.hd>img{filter:grayscale(1)}.dalsi{max-width:900px;margin:18px auto 0}.dalsi .tt{max-width:none;padding:0}.dalsi .tt li{font-size:1.05rem}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 4px}.dgrid figure{margin:0}.dgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1);border-radius:16px}.dgrid figcaption{padding:8px 2px}.dgrid b{display:block;font-stretch:115%}.dgrid small{display:block;opacity:.75;line-height:1.4;margin-top:2px}.dalsi{max-width:none}.dalsi>.rb,.ctr .dalsi>.rb{max-width:none}.dgrid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.dc{text-decoration:none;color:inherit;display:block}.dc:hover img{filter:grayscale(1) brightness(1.15)}@media(max-width:560px){.rz-grid .sl li{grid-template-columns:112px 1fr}.rz-grid .sl b{white-space:nowrap;font-size:.98rem}.rz-grid .den{padding:18px 16px}.sl .tp{display:block;margin-top:3px}.sl i{display:inline-block}}
 @media(max-width:760px){.den{grid-template-columns:1fr}.sl li{grid-template-columns:1fr}.dl{grid-template-columns:1fr;gap:2px}.dl dd{margin-bottom:8px}}
 </style></head><body>
 <p style="background:#d80f18;color:#fff;text-align:center;padding:8px 16px;font:600 .9rem/1.4 sans-serif">Návrh nového webu k posouzení. Nejde o oficiální stránky klubu.</p>
@@ -114,7 +114,7 @@ h2{font-stretch:125%;font-weight:800;font-size:clamp(1.5rem,3.2vw,2.6rem)}
 <canvas class="bgv" aria-hidden="true"></canvas>
 <main class="w"><h1>Tančíme v Chomutově od roku 2000</h1><p class="lead">Mistři republiky, Evropy i světa. A lidé, kteří je to naučili. Vyber si trenéra.</p>
 <div id="treneri" class="acc"></div>
-<details class="rl dalsi" id="dalsi"><summary>Další trenéři</summary><div class="rb" id="as"></div></details>
+<details class="rl dalsi" id="dalsi" open><summary>Další trenéři</summary><div class="rb" id="as"></div></details>
 <section class="sec" id="tymy"><h2>Týmy a soutěže</h2><div class="two">
 <div><a href="tymy.html#soutezni"><img src="img/medaile.jpg" alt="Soutěžní tým s medailemi"></a><p><strong>Soutěžní týmy</strong>MINI D2, MINI D1, D1, J1, HVK. <a href="tymy.html#soutezni">Přehled týmů</a></p></div>
 <div><a href="tymy.html#nesoutezni"><img src="img/deti-skok.jpg" alt="Děti ve výskoku"></a><p><strong>Nesoutěžní týmy</strong>Příprava a Dance Mix. <a href="tymy.html#nesoutezni">Přehled týmů</a></p></div>
@@ -151,7 +151,7 @@ requestAnimationFrame(tick);
 h("#treneri",T.map((t,i)=>`<button class="p${i?'':' on'}" aria-expanded="${!i}"><img src="img/${t.img}.jpg" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><b>${t.nick}</b><span class="i"><em>${t.name}</em><span>${t.role}. „${t.motto}“</span><span class="chips">${(t.teams.length?t.teams:t.more).map(x=>`<i>${x}</i>`).join('')}</span></span></button>`).join(''));
 const P=[...document.querySelectorAll('.p')],on=p=>P.forEach(x=>{x.classList.toggle('on',x===p);x.setAttribute('aria-expanded',x===p)});
 P.forEach(p=>{p.onclick=p.onfocus=()=>on(p);p.onclick=()=>location.href='trener.html?t='+P.indexOf(p);if(matchMedia('(hover:hover)').matches)p.onmouseenter=()=>on(p)});
-h("#as",'<ul class="tt">'+D.map(a=>`<li><b>${a.name}</b><span>${a.what}</span></li>`).join("")+'</ul>');
+h("#as",'<div class="dgrid">'+D.map((a,i)=>`<a class="dc" href="trener.html?t=${T.length+i}"><figure><img src="img/${a.img||"placeholder"}.${a.img?"jpg":"svg"}" alt="${a.name}"><figcaption><b>${a.name}</b><small>${a.what}</small></figcaption></figure></a>`).join("")+'</div>');
 const m=['show','formace','skok','mistri','duet','akro'].map(x=>`<img src="img/${x}.jpg" alt="">`).join('');h("#mq",m+m);
 // vlastní pozadí: pomalu se vlnící látka (satén), kreslí ji grafická karta
 const cv=$(".bgv"),gl=cv.getContext('webgl'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
