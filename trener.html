@@ -133,7 +133,7 @@ const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
 
-const ALL=T.concat(D.map(d=>({nick:d.name.split(' ')[0],name:d.name,role:'Trenérka',teams:[],more:[d.what],motto:'',img:''})));
+const ALL=T.concat(D.map(d=>({nick:d.name.split(' ')[0],name:d.name,role:'Trenérka',teams:[],more:[d.what],motto:'',img:d.img})));
 const t=ALL[+new URLSearchParams(location.search).get('t')]||ALL[0];
 document.title=t.name+', Beethoven DC';
 const tel={0:'+420777339118',1:'+420605519756'}[ALL.indexOf(t)];
