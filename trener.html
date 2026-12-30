@@ -134,12 +134,12 @@ const op=()=>{const el=location.hash&&document.getElementById(decodeURIComponent
 for(let n=el;n;n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;setTimeout(()=>el.scrollIntoView(),30)};
 addEventListener('hashchange',op);addEventListener('load',op);
 
-const ALL=T.concat(D.concat(N).map(d=>({nick:d.name.replace(/^(Mgr|Ing)\. /,'').split(' ')[0],name:d.name,role:d.role||'Trenérka',teams:d.teams||[],more:[d.what],motto:'',img:d.img})));
+const ALL=T.concat(D.concat(N).map(d=>({nick:d.name.replace(/^(Mgr|Ing)\. /,'').split(' ')[0],name:d.name,role:d.role||'Trenérka',teams:d.teams||[],cls:d.cls,more:[d.what],motto:'',img:d.img})));
 const t=ALL[+new URLSearchParams(location.search).get('t')]||ALL[0];
 document.title=t.name+', Beethoven DC';
 const tel={0:'+420777339118',1:'+420605519756'}[ALL.indexOf(t)];
 const rad=t.teams.map(n=>`<li><b>${n}</b><span>${casy(n).join(' · ')}</span></li>`).join('');
-h("#m",`<div class="hd"><img src="img/${t.img||'placeholder'}.${t.img?'jpg':'svg'}" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><div><h1>${t.name}</h1><p><b>${t.role}</b></p>${t.teams.length?`<p>${t.teams.map(n=>{const x=TM.find(q=>q.n===n);return `<a class="tg" href="tymy.html#${x.id}">${n}</a>`}).join('')}</p>`:''}${t.motto?`<q>${t.motto}</q>`:''}<p>${t.more.join('<br>')}</p></div></div>
+h("#m",`<div class="hd"><img src="img/${t.img||'placeholder'}.${t.img?'jpg':'svg'}" style="object-position:${t.pos||'50% 20%'}" alt="${t.name}"><div><h1>${t.name}</h1><p><b>${t.role}</b></p><p>${t.cls}</p>${t.teams.length?`<p>${t.teams.map(n=>{const x=TM.find(q=>q.n===n);return `<a class="tg" href="tymy.html#${x.id}">${n}</a>`}).join('')}</p>`:''}${t.motto?`<q>${t.motto}</q>`:''}<p>${t.more.join('<br>')}</p></div></div>
 <section class="sec"><h2>${t.nick} na Instagramu</h2><p class="note">Ukázka. Fotky posouvej myší nebo prstem do strany. Po připojení účtu se tu zobrazí poslední příspěvky a odkaz na profil.</p><div class="ig">${[t.alt,'show','skok','formace','duet','akro','medaile','mistri'].filter(Boolean).map(x=>`<a href="https://www.instagram.com/beethovendcchomutov/"><img src="img/${x}.jpg" alt="Ukázkový příspěvek"></a>`).join('')}</div></section>
 <section class="sec"><h2>Kdy trénuje</h2><p class="note">Podle rozvrhu platného od 2. 9. 2026, ${rad?'týmy a časy se mění po půl roce.':'individuální tréninky si domlouvej přímo s trenérem.'}</p>${rad?`<ul class="tt">${rad}</ul>`:''}</section>
 <section class="sec"><h2>Napiš nebo zavolej</h2><p class="note">${tel?'Telefon z webu klubu.':'Zatím přes kontakty klubu, vlastní kontakt doplníme.'}</p><p class="btn"><a href="tel:${tel||'+420777339118'}">${tel?'Zavolat':'Zavolat klubu'}</a><a href="mailto:beethovendcchomutov@seznam.cz?subject=${encodeURIComponent('Dotaz pro: '+t.name)}">Napsat e-mail</a></p></section>`);

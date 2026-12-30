@@ -1,22 +1,22 @@
 // Trenéři z beethovendc.com (26. 11. 2026), týmy podle rozvrhu klubu od 2. 9. 2026 (grafiky z WhatsAppu 5. 12.). Nechat klub zkontrolovat.
 window.T = [
- {nick:'Eva',name:'Mgr. Eva Vlková',role:'Zakladatelka a prezidentka klubu',teams:['Přípravka','MINI D1','MINI D2'],more:['Prezidentka Czech Dance Organization','Mezinárodní porotkyně IDO','Manažerka organizačního týmu'],motto:'vizionář, workoholik, pyšná mamča syna Adama',img:'eva',alt:'eva-les'},
- {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace; specialistka na extraligu','Viceprezidentka CDO pro Ústecký kraj','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
- {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',pos:'50% 32%',alt:'paja-2'},
- {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'50% 29%',alt:'aja-les'},
- {nick:'Alička',name:'Mgr. Alice Svobodová',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny; DĚTI, JVK, HVK'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'}
+ {nick:'Eva',name:'Mgr. Eva Vlková',cls:'Trenér I. třídy disciplín CDO, porotce CDO',role:'Zakladatelka klubu, prezident TK BEETHOVEN D.C., prezident CDO',teams:['Přípravka','MINI D1','MINI D2'],more:['Mezinárodní porotkyně IDO','Manažerka organizačního týmu'],motto:'vizionář, workoholik, pyšná mamča syna Adama',img:'eva',alt:'eva-les'},
+ {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',cls:'Trenér III. třídy disciplín CDO (studium Trenér II. třídy od 2027), porotce CDO, mezinárodní porotce IDO, předseda komise CDO departmentu CDO, viceprezident CDO Ústeckého kraje',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace; specialistka na extraligu','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
+ {nick:'Pája',name:'Mgr. Pavla Hlavatá',cls:'Trenér I. třídy, porotce CDO',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',pos:'50% 32%',alt:'paja-2'},
+ {nick:'Ája',name:'Alexandra Štejnarová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027), porotce CDO',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'50% 29%',alt:'aja-les'},
+ {nick:'Alička',name:'Mgr. Alice Svobodová',cls:'Trenér II. třídy disciplín CDO, porotce CDO',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny; DĚTI, JVK, HVK'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'}
 ];
 window.D = [
- {name:'Mgr. Michaela Vostrá',teams:['MINI D1'],img:'sachova',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
- {name:'Eliška Francová',teams:['D1'],img:'eliska',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
- {name:'Niky Gajarská',teams:['MINI D1'],img:'niky',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
- {name:'Terka Svobodová',teams:['MINI D2','Dance Mix'],img:'terka',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
- {name:'Ing. Nela Bušovská',teams:['Přípravka'],img:'nela',what:'sóla, dua; MINI 2'}
+ {name:'Mgr. Michaela Vostrá',cls:'Trenér IV. třídy disciplín CDO, porotce CDO',teams:['MINI D1'],img:'sachova',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
+ {name:'Eliška Francová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['D1'],img:'eliska',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
+ {name:'Niky Gajarská',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['MINI D1'],img:'niky',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
+ {name:'Terka Svobodová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['MINI D2','Dance Mix'],img:'terka',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
+ {name:'Ing. Nela Bušovská',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['Přípravka'],img:'nela',what:'sóla, dua; MINI 2'}
 ];
 window.N = [
- {name:'Tereza Schatzová',img:'schatzova',teams:['MINI D2'],what:'sóla, dua; MINI, DĚTI'},
- {name:'Sebastian Pinc',img:'pinc',role:'Trenér',teams:['D1'],what:'sóla, dua; DĚTI, JVK'},
- {name:'Kateřina Kubátová',teams:['Přípravka'],what:'sóla, dua; MINI'}
+ {name:'Tereza Schatzová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',img:'schatzova',teams:['MINI D2'],what:'sóla, dua; MINI, DĚTI'},
+ {name:'Sebastian Pinc',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',img:'pinc',role:'Trenér',teams:['D1'],what:'sóla, dua; DĚTI, JVK'},
+ {name:'Kateřina Kubátová',role:'Asistentka',cls:'Asistent (studium Trenér IV. třídy od 2027)',teams:['Přípravka'],what:'sóla, dua; MINI'}
 ];
 window.A = [
  {name:'Vali Hlinovská',what:'JVK, Přípravka, Dance Mix',img:'vali'},
