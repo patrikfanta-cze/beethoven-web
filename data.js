@@ -50,7 +50,7 @@ window.W = [
  [['So 9. 1.',[['8:00–10:00','','Eva'],['10:00–15:00','DVK','Ája']]],['Ne 10. 1.',[['9:00–14:00','JVK','Alička'],['14:00–18:00','HVK','Liduš']]]],
  [['So 16. 1.',[['8:00–10:00','','Eva'],['10:00–16:00','DVK','Ája']]],['Ne 17. 1.',[['10:00–15:00','HVK','Liduš'],['16:00–19:00','JVK','Alička']]]],
  [['So 23. 1.',[['8:00–13:00','','Eva']]],['Ne 24. 1.',[['9:00–14:00','JVK','Alička']]]],
- [['So 30. 1. (MT)',[['8:00–10:00','','Eva'],['čas bude upřesněn','HVK 2','Pája']]],['So 30. 1. (VT)',[['9:00–13:00','DVK','Ája, HVK na skupiny'],['13:00–15:00','HVK','Liduš']]],['Ne 31. 1.',[['10:00–15:00','JVK','Liduš']]]],
+ [['So 30. 1. (malá tělocvična)',[['8:00–10:00','','Eva'],['čas bude upřesněn','HVK 2','Pája']]],['So 30. 1. (velká tělocvična)',[['9:00–13:00','DVK','Ája, HVK na skupiny'],['13:00–15:00','HVK','Liduš']]],['Ne 31. 1.',[['10:00–15:00','JVK','Liduš']]]],
  [['So 6. 2.',[['8:00–10:00','','Eva'],['10:00–14:00','DVK, JVK','dle domluvy']]],['7.–13. 2.',[['','','Jarní prázdniny, volno']]],['Ne 14. 2.',[['13:00–16:00','HVK','Liduš'],['16:00–19:00','JVK','Alička / Liduš']]]],
  [['So 20. 2.',[['8:00–10:00','','Eva'],['10:00–14:00','HVK','Liduš']]],['Ne 21. 2.',[['10:00–14:00','JVK','Alička']]]],
  [['So 27. 2.',[['8:00–10:00','','Eva'],['10:00–15:00','DVK','Ája']]],['Ne 28. 2.',[['10:00–14:00','HVK','Liduš'],['16:00–19:00','JVK','Liduš']]]]
@@ -58,13 +58,13 @@ window.W = [
 window.DNY = ['Pondělí','Úterý','Středa','Čtvrtek','Pátek','Sobota'];
 window.ZK = ['Po','Út','St','Čt','Pá','So'];
 window.TM = [
- {id:'mini-d2',n:'MINI D2',k:'s',vek:'ročníky 2020–2022',hl:'Mgr. Eva Vlková',tr:'Tereza Schatzová',po:'Soutěžní forma Disco Dance a Disco Show',u:'vítěz MČR 2026'},
- {id:'mini-d1',n:'MINI D1',k:'s',vek:'ročníky 2018–2020',hl:'Mgr. Eva Vlková',tr:'Niky Gajarská',po:'Soutěžní forma Disco Dance a Disco Show',u:'2. místo MČR 2026'},
+ {id:'mini-d2',n:'MINI D2',k:'s',vek:'ročníky 2020–2022',hl:'Mgr. Eva Vlková',tr:'Tereza Schatzová, Tereza Svobodová',po:'Soutěžní forma Disco Dance a Disco Show',u:'vítěz MČR 2026'},
+ {id:'mini-d1',n:'MINI D1',k:'s',vek:'ročníky 2018–2020',hl:'Mgr. Eva Vlková',tr:'Niky Gajarská, Mgr. Michaela Vostrá',po:'Soutěžní forma Disco Dance a Disco Show',u:'2. místo MČR 2026'},
  {id:'d1',n:'D1',k:'s',vek:'8–12 let',hl:'Alexandra Štejnarová',tr:'Sebastian Pinc, Eliška Francová',po:'Soutěžní forma Disco Dance a Disco Show – Extraliga',u:'vicemistr ČR 2026'},
  {id:'j1',n:'J1',k:'s',vek:'12–15 let',hl:'Mgr. Lída Karlík Fišrová, Mgr. Alice Svobodová',tr:'',po:'Soutěžní forma Disco Dance a Disco Show – Extraliga',u:'mistři ČR 2026'},
  {id:'hvk',n:'HVK',k:'s',vek:'od 16 let',hl:'Mgr. Lída Karlík Fišrová',tr:'',po:'Soutěžní forma Disco Dance a Disco Show – Extraliga',u:'vicemistři ČR 2026'},
  {id:'hvk2',n:'HVK 2',k:'s',vek:'hobby, ročníky 1996 a starší',hl:'Mgr. Pavla Hlavatá',tr:'',po:'Soutěžní forma Disco Show',u:''},
- {id:'priprava',n:'Přípravka',k:'n',vek:'ročníky 2020–2022',hl:'Mgr. Eva Vlková',tr:'Ing. Nela Bušovská',po:'',u:'v září a říjnu se rozhoduje, zda přejít do soutěžního týmu MINI D2'},
+ {id:'priprava',n:'Přípravka',k:'n',vek:'ročníky 2020–2022',hl:'Mgr. Eva Vlková',tr:'Ing. Nela Bušovská, Kateřina Kubátová',po:'',u:'v září a říjnu se rozhoduje, zda přejít do soutěžního týmu MINI D2'},
  {id:'dancemix',n:'Dance Mix',k:'n',vek:'ročníky 2019 a starší',hl:'Tereza Svobodová',tr:'',po:'',u:''}
 ];
 window.casy = n => R.filter(e => e.n.split(', ').includes(n) && e.k !== 'i').map(e => ZK[e.d] + ' ' + e.t);
