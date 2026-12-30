@@ -4,7 +4,7 @@ window.T = [
  {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',cls:'Trenér III. třídy disciplín CDO (studium Trenér II. třídy od 2027), porotce CDO, mezinárodní porotce IDO, předseda komise CDO, viceprezident CDO Ústeckého kraje',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace; specialistka na extraligu','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
  {nick:'Pája',name:'Mgr. Pavla Hlavatá',cls:'Trenér I. třídy, porotce CDO',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',pos:'50% 32%',alt:'paja-2'},
  {nick:'Ája',name:'Alexandra Štejnarová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027), porotce CDO',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'50% 29%',alt:'aja-les'},
- {nick:'Alička',name:'Mgr. Alice Svobodová',cls:'Trenér II. třídy disciplín CDO, porotce CDO',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny; DĚTI, JVK, HVK'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'}
+ {nick:'Alička',name:'Mgr. Alice Svobodová',cls:'Trenér II. třídy disciplín CDO, porotce CDO',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny; DĚTI, JVK, HVK'],motto:'sporťák, kočka, svérázný hlas',img:'alice',pos:'45% 29%',alt:'alice-2'}
 ];
 window.D = [
  {name:'Mgr. Michaela Vostrá',cls:'Trenér IV. třídy disciplín CDO, porotce CDO',teams:['MINI D1'],img:'sachova',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
