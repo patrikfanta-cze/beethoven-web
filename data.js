@@ -2,8 +2,8 @@
 window.T = [
  {nick:'Eva',name:'Mgr. Eva Vlková',role:'Zakladatelka a prezidentka klubu',teams:['Přípravka','MINI D1','MINI D2'],more:['Prezidentka Czech Dance Organization','Mezinárodní porotkyně IDO','Manažerka organizačního týmu'],motto:'vizionář, workoholik, pyšná mamča syna Adama',img:'eva',alt:'eva-les'},
  {nick:'Liduš',name:'Mgr. Lída Karlík Fišrová',role:'Choreografka a trenérka',teams:['J1','HVK'],more:['Sóla, dua, malé skupiny, formace; specialistka na extraligu','Viceprezidentka CDO pro Ústecký kraj','PR manažerka klubu'],motto:'kloboučník, kočkomil, lidumil, kápo přes sociální sítě',img:'lida',alt:'lida-les'},
- {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',alt:'paja-2'},
- {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'76% 20%',alt:'aja-les'},
+ {nick:'Pája',name:'Mgr. Pavla Hlavatá',role:'Choreografka a trenérka',teams:['HVK 2'],more:['Pedagožka na 1. stupni ZŠ','Porotkyně CDO'],motto:'pyšná máma dcery Emmy, expert na pletení a domácí kutilství',img:'paja',pos:'50% 32%',alt:'paja-2'},
+ {nick:'Ája',name:'Alexandra Štejnarová',role:'Choreografka a trenérka',teams:['D1'],more:['Sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'],motto:'hvězda, akrobatka, nejupovídanější beethoveňák',img:'aja',pos:'50% 29%',alt:'aja-les'},
  {nick:'Alička',name:'Mgr. Alice Svobodová',role:'Choreografka a trenérka',teams:['J1'],more:['Sóla, dua, malé skupiny; DĚTI, JVK, HVK'],motto:'sporťák, kočka, svérázný hlas',img:'alice',alt:'alice-2'}
 ];
 window.D = [
