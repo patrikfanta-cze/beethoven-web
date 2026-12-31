@@ -16,7 +16,7 @@ window.D = [
 window.N = [
  {name:'Tereza Schatzová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',img:'schatzova',teams:['MINI D2'],what:'sóla, dua; MINI, DĚTI'},
  {name:'Sebastian Pinc',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',img:'pinc',role:'Trenér',teams:['D1'],what:'sóla, dua; DĚTI, JVK'},
- {name:'Kateřina Kubátová',role:'Asistentka',cls:'Asistent (studium Trenér IV. třídy od 2027)',teams:['Přípravka'],what:'sóla, dua; MINI'}
+ {name:'Kateřina Kubátová',role:'Asistentka',img:'kubatova',cls:'Asistent (studium Trenér IV. třídy od 2027)',teams:['Přípravka'],what:'sóla, dua; MINI'}
 ];
 window.A = [
  {name:'Vali Hlinovská',what:'JVK, Přípravka, Dance Mix',img:'vali'},
