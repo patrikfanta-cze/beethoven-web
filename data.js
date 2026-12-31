@@ -8,7 +8,7 @@ window.T = [
 ];
 window.D = [
  {name:'Mgr. Michaela Vostrá',cls:'Trenér IV. třídy disciplín CDO, porotce CDO',teams:['MINI D1'],img:'sachova',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
- {name:'Eliška Francová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['D1'],img:'eliska',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
+ {name:'Eliška Francová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['D1'],img:'eliska',about:'Studentka speciální pedagogiky, pejskařka',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
  {name:'Niky Gajarská',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['MINI D1'],img:'niky',what:'sóla, dua, malé skupiny; MINI, DĚTI, JVK, HVK'},
  {name:'Terka Svobodová',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['MINI D2','Dance Mix'],img:'terka',what:'sóla, dua, malé skupiny; MINI, DĚTI'},
  {name:'Ing. Nela Bušovská',cls:'Trenér IV. třídy disciplín CDO (studium Trenér III. třídy od 2027)',teams:['Přípravka'],img:'nela',what:'sóla, dua; MINI 2'}
